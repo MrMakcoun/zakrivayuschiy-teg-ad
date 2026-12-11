@@ -1,11 +1,82 @@
-/* Опишите в этом файле все keyframes для проекта и стили анимаций иконки Like.
-
-Будьте внимательны! Для корректной работы скриптов на этом сайте нужно, чтобы в HTML некоторые классы были названы особым образом:
-✦ like-icon — для svg-иконки анимированного сердца
-✦ card__like-button — для кнопки Like рядом с иконкой
-✦ card__icon-button — для кнопки, оборачивающей иконку
-✦ card__icon-button — для кнопки, оборачивающей иконку
-✦ is-liked — для обозначения состояния лайкнутой иконки в виде сердца
-✦ button__text — для обозначения текстового элемента внутри кнопки
-
-*/
+.contour {
+  fill: var(--accent-color);
+  transition: fill 0.1s linear;
+}
+.core {
+  fill: transparent;
+  transition: fill 0.3s linear 0.03s;
+}
+.main-body {
+  fill: transparent;
+  transition: fill 0.3s linear;
+}
+.sparks {
+  fill: var(--animation-fill-color);
+  opacity: 0;
+}
+@media (hover: hover) {
+  .card__icon-button:hover .core {
+    fill: var(--accent-color);
+    transition-delay: 0s;
+  }
+  .card__icon-button:hover .main-body {
+    fill: var(--accent-color);
+    transition-delay: 0.05s;
+  }
+}
+.card__icon-button:active .core,
+.like-icon.is-liked .core {
+  fill: var(--animation-fill-color);
+  transition-delay: 0s;
+}
+.card__icon-button:active .main-body,
+.like-icon.is-liked .main-body {
+  fill: var(--animation-fill-color);
+  transition-delay: 0.05s;
+}
+.like-icon.is-liked .contour {
+  fill: var(--animation-fill-color);
+  transition: fill 0.3s linear 0.06s;
+}
+.heart {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.like-icon.is-liked .heart {
+  animation: heart-beat 0.3s ease-in 0.1s;
+}
+.like-icon.is-liked .sparks {
+  animation: sparks 0.3s ease-in 0.3s;
+}
+@keyframes heart-beat {
+  0% {
+    transform: scale(1);
+  }
+  45% {
+    transform: scale(1.25);
+    animation-timing-function: ease-out;
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+@keyframes sparks {
+  0%, 100% {
+    opacity: 0;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .like-icon .contour,
+  .like-icon.is-liked .contour,
+  .like-icon .core,
+  .like-icon .main-body {
+    transition: none;
+  }
+  .like-icon.is-liked .heart,
+  .like-icon.is-liked .sparks {
+    animation: none;
+  }
+}
