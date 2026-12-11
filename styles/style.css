@@ -15,11 +15,6 @@
   display: none;
 }
 
-.content {
-  inline-size: var(--block-width);
-  margin-inline: auto;
-}
-
 .header {
   inline-size: min(100%, calc(var(--block-width) + 4px));
   margin-inline: auto;
@@ -44,6 +39,8 @@
 }
 
 .content {
+  inline-size: var(--block-width);
+  margin-inline: auto;
   display: grid;
   gap: 50px;
   margin-block-start: 100px;
